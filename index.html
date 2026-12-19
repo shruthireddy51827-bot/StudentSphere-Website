@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentSphere</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5ff;
+            color: #26324b;
+        }
+        header {
+            background: #536dce;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        main {
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 25px;
+        }
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #0001;
+        }
+        input, button {
+            padding: 12px;
+            margin: 6px 0;
+            border-radius: 7px;
+            border: 1px solid #ccd3e5;
+        }
+        input { width: 100%; }
+        button {
+            background: #536dce;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        #studentList { margin-top: 20px; }
+        .student {
+            background: #eef1ff;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>StudentSphere</h1>
+        <p>Smart Student Record Management System</p>
+    </header>
+
+    <main>
+        <div class="card">
+            <h2>Student Registration</h2>
+            <input id="usn" placeholder="Enter USN">
+            <input id="name" placeholder="Enter Student Name">
+            <input id="branch" placeholder="Enter Branch">
+            <input id="semester" type="number" placeholder="Enter Semester">
+            <button onclick="addStudent()">Add Student</button>
+
+            <h2>Student Records</h2>
+            <div id="studentList">No student records yet.</div>
+        </div>
+    </main>
+
+    <script>
+        let students = [];
+
+        function addStudent() {
+            let usn = document.getElementById("usn").value.trim();
+            let name = document.getElementById("name").value.trim();
+            let branch = document.getElementById("branch").value.trim();
+            let semester = document.getElementById("semester").value.trim();
+
+            if (!usn || !name || !branch || !semester) {
+                alert("Please fill all fields!");
+                return;
+            }
+
+            if (students.some(s => s.usn.toLowerCase() === usn.toLowerCase())) {
+                alert("USN already exists!");
+                return;
+            }
+
+            students.push({usn, name, branch, semester});
+            displayStudents();
+        }
+
+        function displayStudents() {
+            document.getElementById("studentList").innerHTML =
+                students.map(s => `
+                    <div class="student">
+                        <b>${s.name}</b><br>
+                        USN: ${s.usn}<br>
+                        Branch: ${s.branch}<br>
+                        Semester: ${s.semester}
+                    </div>
+                `).join("");
+        }
+    </script>
+</body>
+</html>
